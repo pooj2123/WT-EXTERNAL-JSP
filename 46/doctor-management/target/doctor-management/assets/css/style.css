@@ -1,0 +1,264 @@
+:root {
+    --bg: #f3f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --border: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: linear-gradient(180deg, #eef2ff 0%, #f9fafb 100%);
+    color: var(--text);
+}
+
+.site-header,
+.site-footer {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 20px 32px;
+}
+
+.site-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px;
+}
+
+.page-shell {
+    padding: 28px 32px 72px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.form-shell {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-card,
+.table-card,
+.form-card,
+.search-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 160px;
+}
+
+.hero-card h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 2.5vw, 2.8rem);
+    line-height: 1.05;
+}
+
+.hero-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    max-width: 680px;
+}
+
+.cta-button,
+.secondary-button,
+.action-button,
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cta-button,
+button.submit-button {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.search-panel form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-panel input[type="search"] {
+    flex: 1;
+    min-width: 260px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    outline: none;
+}
+
+.search-panel button {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 22px;
+}
+
+.message-bar {
+    margin-bottom: 16px;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: var(--success);
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid #a7f3d0;
+}
+
+.table-card h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+thead tr {
+    background: #eef2ff;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 0;
+}
+
+.action-button {
+    margin-right: 8px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+}
+
+.action-button.edit {
+    background: #0ea5e9;
+    color: white;
+}
+
+.action-button.delete {
+    background: var(--danger);
+    color: white;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 680px;
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    font-size: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    min-height: 20px;
+}
+
+.site-footer {
+    text-align: center;
+}
+
+@media (max-width: 840px) {
+    .hero-card {
+        flex-direction: column;
+    }
+    .site-header,
+    .site-footer,
+    .page-shell {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .search-panel form {
+        flex-direction: column;
+    }
+    .action-button {
+        display: block;
+        width: 100%;
+    }
+}
